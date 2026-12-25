@@ -114,7 +114,7 @@ impl<F: Field> FibonacciChip<F> {
             |mut region| {
                 
                 self.config.selector.enable(&mut region, 1)?;  // we enable at selector from the start
-                //self.config.selector.enable(&mut region, 0)?;
+                self.config.selector.enable(&mut region, 0)?;
                 
                 //let mut aval = a.map_or(Value::unknown(), Value::known);
                 //let mut bval = b.map_or(Value::unknown(), Value::known);

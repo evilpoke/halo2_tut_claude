@@ -87,18 +87,17 @@ cargo run --release --bin example2
 - **Instances** are indexed as `[circuit][instance column][row]`. Example 1 declares an instance column without using it,
   so it gets one empty column (`&[&[&[]]]`). Passing no column at all gives `InvalidInstances`.
 
-## What "valid" does not tell you yet
+## What "valid" does and does not tell you
 
-The proof system only enforces what the circuit constrains, and these two circuits constrain less than it looks like:
+The proof system only enforces what the circuit constrains:
 
-- **Example 1** has no public inputs, so the proof only says "I know some numbers that fit the circuit".
-  The loop also passes `&prev_a, &prev_b` to `assign_another_row` instead of `&prev_b, &prev_c`,
-  so it ends at 5 and not at the Fibonacci number 55.
-- **Example 2** does not enable the selector on row 0 (that line is commented out in `assign_first_row`),
-  so nothing forces row 2 to be `a + b`. A dishonest prover can pick row 2 freely and create a valid proof
-  for a wrong output, e.g. 1, 1 -> 999. Enabling the selector on row 0 fixes this.
+- **Example 1** has no public inputs, so the proof only says "I know some a and b that fit the circuit".
+  It does not show the verifier the starting values or the result.
+- **Example 2** has a, b and the output as public inputs, so the proof says "starting from 1 and 1, the 10th number is 55".
 
-`MockProver` does not notice either of these, because the honest witness satisfies all the constraints that are there.
+`MockProver` does not warn you about a missing constraint, because the honest witness still satisfies all the others.
+For example, without the selector on row 0 in example 2, nothing forces row 2 to be `a + b`. `MockProver` is still happy,
+but a dishonest prover can pick row 2 freely and create a valid proof for a wrong output, e.g. 1, 1 -> 999.
 
 # Other examples
 

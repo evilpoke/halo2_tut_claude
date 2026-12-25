@@ -285,8 +285,8 @@ impl<F: Field> Circuit<F> for MyCircuit<F>{
         for _i in 3..10 {
             let ccell = chip.assign_another_row(
                 layouter.namespace(||"next row"),
-                &prev_a,
                 &prev_b,
+                &prev_c,
             )?;
 
             prev_b = prev_c;
