@@ -17,7 +17,7 @@ use halo2_proofs::arithmetic::Field;
 // Defines the configuration of all the columns, and all of the column definitions
 // Will be incrementally populated and passed around
 #[derive(Debug, Clone)]
-struct FibonacciConfig{
+pub struct FibonacciConfig{
     pub advice: Column<Advice>,
     pub instance: Column<Instance>,  // now just using one column. this one column
     pub selector: Selector,
@@ -179,7 +179,7 @@ impl<F: Field> FibonacciChip<F> {
 
 
 #[derive(Default)]
-struct MyCircuit<F>{   // the circuit is mathematically uniquely defined by a and b
+pub struct MyCircuit<F>{   // the circuit is mathematically uniquely defined by a and b
     pub a: Option<F>, 
     pub b: Option<F>,
 }

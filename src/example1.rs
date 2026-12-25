@@ -17,7 +17,7 @@ use halo2_proofs::arithmetic::Field;
 // Defines the configuration of all the columns, and all of the column definitions
 // Will be incrementally populated and passed around
 #[derive(Debug, Clone)]
-struct FibonacciConfig{
+pub struct FibonacciConfig{
     pub advice: [Column<Advice>; 3],
     pub selector: Selector,
 }
@@ -205,7 +205,7 @@ impl<F: Field> FibonacciChip<F> {
 
 
 #[derive(Default)]
-struct MyCircuit<F>{   // the circuit is mathematically uniquely defined by a and b
+pub struct MyCircuit<F>{   // the circuit is mathematically uniquely defined by a and b
     pub a: Option<F>, 
     pub b: Option<F>,
 }
@@ -325,7 +325,7 @@ fn main(){
     //let mut public_input = vec![a, b, out];
 
     // This prover is faster and 'fake', but is mostly a devtool for debugging
-    let prover = MockProver::run(k, &circuit, vec![]).unwrap();
+    let prover = MockProver::run(k, &circuit, vec![vec![]]).unwrap();  // one (empty) instance column
 
     prover.assert_satisfied();
 
